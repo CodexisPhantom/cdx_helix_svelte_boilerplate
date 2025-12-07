@@ -1,0 +1,35 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ],
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "baseUrl": ".",
+    "paths": {
+      "$lib": [
+        "./src/lib"
+      ],
+      "$lib/*": [
+        "./src/lib/*"
+      ],
+      "$types": [
+        "./src/types"
+      ],
+      "$types/*": [
+        "./src/types/*"
+      ],
+      "$stores": [
+        "./src/stores"
+      ],
+      "$stores/*": [
+        "./src/stores/*"
+      ]
+    }
+  }
+}
