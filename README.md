@@ -156,16 +156,10 @@ The visibility system allows you to manage multiple independent views within you
 
 ```lua
 -- Open a view
-SendNUIMessage({
-    action = "nui:open",
-    data = "inventory"
-})
+ui:SendEvent("nui:open", "inventory")
 
 -- Close a view
-SendNUIMessage({
-    action = "nui:close",
-    data = "inventory"
-})
+ui:SendEvent("nui:close", "inventory")
 ```
 
 #### Programmatic Visibility Control
@@ -186,14 +180,14 @@ console.log($shopVisible); // true or false
 
 ### Browser Development Mode
 
-Test your UI in the browser without running the game using `debugData`:
+Test your UI in the browser without running the game using `debugEvent`:
 
 ```typescript
-import { debugData } from "$lib/events/debugEvent";
+import { debugEvent } from "$lib/events/debugEvent";
 
 onMount(() => {
   // Simulate opening the UI after 1 second
-  debugData([
+  debugEvent([
     {
       action: "nui:open",
       data: "default",
@@ -240,7 +234,7 @@ Listens for events from Lua. Automatically manages event listener lifecycle.
 - **action**: The event action to listen for
 - **handler**: Callback function receiving the event data
 
-#### `debugData<P>(events: NuiMessage<P>[], timer?: number): void`
+#### `debugEvent<P>(events: NuiMessage<P>[], timer?: number): void`
 
 Simulates NUI events in the browser for testing.
 
@@ -441,7 +435,7 @@ ui:SendEvent("nui:updateStats", {
 
 1. **Use Typed Events**: Always define TypeScript interfaces for your event data
 2. **Leverage Stores**: Use Svelte stores for shared state across components
-3. **Test in Browser**: Utilize `debugData` for rapid UI development
+3. **Test in Browser**: Utilize `debugEvent` for rapid UI development
 4. **Keep Components Small**: Break down complex UIs into reusable components
 5. **Handle Errors**: Always handle promise rejections from `sendEvent`
 6. **Clean Event Listeners**: `receiveEvent` automatically cleans up, but avoid creating listeners in loops
