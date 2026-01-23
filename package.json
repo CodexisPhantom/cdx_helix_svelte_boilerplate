@@ -1,43 +1,5 @@
 {
-  "name": "cdx_helix_svelte_boilerplate",
-  "version": "1.0.0",
-  "author": "Codexis",
-  "description": "A modern Svelte boilerplate with Tailwind CSS and Vite for Helix",
-  "type": "module",
-  "keywords": [
-    "svelte",
-    "tailwindcss",
-    "vite",
-    "helix",
-    "boilerplate"
-  ],
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "watch": "vite build --watch"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.3.8",
-    "@sveltejs/vite-plugin-svelte": "^6.2.1",
-    "@tailwindcss/vite": "^4.1.17",
-    "@tsconfig/svelte": "^5.0.6",
-    "@types/node": "^24.10.1",
-    "svelte": "^5.43.8",
-    "svelte-check": "^4.3.4",
-    "tailwindcss": "^4.1.17",
-    "typescript": "~5.9.3",
-    "ultracite": "6.3.9",
-    "vite": "npm:rolldown-vite@7.2.5"
-  },
-  "overrides": {
-    "vite": "npm:rolldown-vite@7.2.5"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/CodexisPhantom/cdx_helix_svelte_boilerplate.git"
-  },
-  "bugs": {
-    "url": "https://github.com/CodexisPhantom/cdx_helix_svelte_boilerplate/issues"
-  },
-  "license": "MIT"
+    "client": [
+        "Client/Main.lua"
+    ]
 }

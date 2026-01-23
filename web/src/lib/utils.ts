@@ -1,5 +1,3 @@
-export const isEnvBrowser = (): boolean => !(window as any).hEvent;
-
 export function clamp(value: number, min: number, max: number): number {
     return Math.min(Math.max(value, min), max);
 }

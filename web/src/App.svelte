@@ -1,17 +1,16 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import "./app.css";
-  import Visibility from "$lib/components/Visibility.svelte";
+  import { IS_ENV_BROWSER } from "$stores/nui";
   import { debugEvent } from "$lib/events/debugEvent";
   import { sendEvent } from "$lib/events/sendEvent";
-  import { isEnvBrowser } from "$lib/utils";
+  import Visibility from "$lib/components/Visibility.svelte";
 
   onMount(() => {
     debugEvent(
       [
         {
-          action: "nui:open",
-          data: "default",
+          name: "nui:open",
+          data: { view: "default" },
         },
       ],
       0,
@@ -20,7 +19,7 @@
 </script>
 
 <main class="w-screen h-screen fixed top-0 left-0 bg-transparent">
-  {#if isEnvBrowser()}
+  {#if $IS_ENV_BROWSER}
     <img
       src="/background.png"
       alt="Background"
@@ -34,12 +33,15 @@
       <button
         class="m-2 p-2 bg-red-500 text-white rounded cursor-pointer"
         onclick={() => {
-          sendEvent("nui:requestClose", "default");
+          sendEvent("nui:requestClose", {
+            view: "default",
+          });
+
           debugEvent(
             [
               {
-                action: "nui:close",
-                data: "default",
+                name: "nui:close",
+                data: { view: "default" },
               },
             ],
             0,

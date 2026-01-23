@@ -14,7 +14,9 @@
   $effect(() => {
     const handleKeydown = (e: KeyboardEvent) => {
       if ($visible && (e.key === "Escape" || e.key === "Backspace")) {
-        sendEvent("nui:requestClose", view);
+        sendEvent("nui:requestClose", {
+          view,
+        });
       }
     };
 

@@ -5,8 +5,8 @@ export function tempReceiveEvent<T = unknown>(
     handler: (data: T) => void,
 ): { removeListener: () => void } {
     const eventListener = (event: MessageEvent<NuiMessage<T>>) => {
-        const { action: eventAction, data } = event.data;
-        eventAction === action && handler(data);
+        const { name, args } = event.data;
+        name === action && handler(args?.[0] as T);
     };
 
     function removeListener() {

@@ -6,8 +6,10 @@ export function receiveEvent<T = unknown>(
     handler: (data: T) => void,
 ): void {
     const eventListener = (event: MessageEvent<NuiMessage<T>>) => {
-        const { action: eventAction, data } = event.data;
-        eventAction === action && handler(data);
+        const { name, args } = event.data;
+        if (name === action) {
+            handler(args?.[0] as T);
+        }
     };
 
     onMount(() => window.addEventListener("message", eventListener));
