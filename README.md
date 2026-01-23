@@ -105,7 +105,6 @@ UI:SendEvent("nui:close", { view = "inventory" })
 ```
 
 #### Handling JS Events in Lua
-
 ```lua
 UI:RegisterEventHandler("nui:submitForm", function(eventData, callback)
     print("Received name: " .. eventData.data.name)
@@ -113,7 +112,6 @@ UI:RegisterEventHandler("nui:submitForm", function(eventData, callback)
     -- Optional: Send data back to the JS promise
     callback({ success = true })
 end)
-```
 ```
 
 ### Browser Development
